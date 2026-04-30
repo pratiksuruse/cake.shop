@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cakiz Admin – Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{--cocoa:#3D1F1F;--rose:#E8896A;--berry:#C0515A;--cream:#FDF6EE;--blush:#F9D8C8;--warm:#6B3A2A}
+    body{font-family:'Poppins',sans-serif;min-height:100vh;background:var(--cocoa);display:flex;align-items:center;justify-content:center;padding:2rem;overflow:hidden}
+    .login-card{background:var(--cream);border-radius:28px;padding:3rem;width:100%;max-width:420px;box-shadow:0 30px 80px rgba(0,0,0,.3);animation:slideUp .6s ease}
+    @keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+    .login-logo{font-family:'Playfair Display',serif;font-size:2rem;color:var(--berry);text-align:center;margin-bottom:.3rem}
+    .login-sub{text-align:center;color:var(--warm);font-size:.85rem;margin-bottom:2.5rem}
+    .form-group{margin-bottom:1.3rem}
+    .form-group label{display:block;font-size:.85rem;font-weight:600;color:var(--warm);margin-bottom:.45rem}
+    .form-group input{width:100%;padding:.85rem 1.1rem;border:1.5px solid rgba(232,137,106,.3);border-radius:14px;font-family:'Poppins',sans-serif;font-size:.9rem;color:var(--cocoa);background:white;outline:none;transition:border-color .25s,box-shadow .25s}
+    .form-group input:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(232,137,106,.18)}
+    .btn-login{width:100%;background:var(--berry);color:white;border:none;border-radius:14px;padding:.95rem;font-size:1rem;font-weight:700;cursor:pointer;font-family:'Poppins',sans-serif;transition:background .25s,transform .25s;margin-top:.5rem}
+    .btn-login:hover{background:var(--cocoa);transform:translateY(-2px)}
+    .error-msg{background:rgba(192,81,90,.1);border:1px solid rgba(192,81,90,.3);color:var(--berry);font-size:.85rem;padding:.7rem 1rem;border-radius:10px;margin-top:1rem;display:none}
+    .hint{text-align:center;font-size:.75rem;color:rgba(107,58,42,.5);margin-top:1.5rem}
+    a.back{display:block;text-align:center;margin-top:1rem;color:var(--warm);font-size:.85rem;text-decoration:none}
+    a.back:hover{color:var(--rose)}
+  </style>
+</head>
+<body>
+<div class="login-card">
+  <div class="login-logo">🎂 Cakiz</div>
+  <div class="login-sub">Admin Portal – Sign in to manage your bakery</div>
+  <form onsubmit="doLogin(event)">
+    <div class="form-group"><label>Username</label><input type="text" id="user" placeholder="admin"/></div>
+    <div class="form-group"><label>Password</label><input type="password" id="pass" placeholder="••••••••"/></div>
+    <button type="submit" class="btn-login">🔓 Sign In</button>
+    <div class="error-msg" id="errMsg">❌ Invalid username or password.</div>
+  </form>
+  <div class="hint">Default: admin / cakiz@2024</div>
+  <a href="../index.html" class="back">← Back to Website</a>
+</div>
+<script>
+  function doLogin(e){
+    e.preventDefault();
+    if(document.getElementById('user').value==='admin'&&document.getElementById('pass').value==='cakiz@2024'){
+      sessionStorage.setItem('cakiz_admin','1');
+      window.location.href='dashboard.html';
+    } else { document.getElementById('errMsg').style.display='block'; }
+  }
+  if(sessionStorage.getItem('cakiz_admin')) window.location.href='dashboard.html';
+</script>
+</body>
+</html>
